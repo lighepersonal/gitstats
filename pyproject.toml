@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gitstats"
+version = "0.1.0"
+description = "Zero-dependency git repository analytics CLI (authors, churn hotspots, languages)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "lighepersonal", email = "325790658+lighepersonal@users.noreply.github.com" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+gitstats = "gitstats.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gitstats"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
